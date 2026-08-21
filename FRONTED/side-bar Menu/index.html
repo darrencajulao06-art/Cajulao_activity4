@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriShop - Assignment #4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <h2>AgriShop</h2>
+        <p class="sidebar-subtitle">E-Commerce Website</p>
+
+        <div class="group">
+            <h3>Main Navigation</h3>
+            <a href="#" class="menu-link active" data-section="home">Home</a>
+            <a href="#" class="menu-link" data-section="products">Products</a>
+            <a href="#" class="menu-link" data-section="categories">Categories</a>
+        </div>
+
+        <div class="group">
+            <h3>Shopping</h3>
+            <a href="#" class="menu-link" data-section="cart">Cart <span id="cart-count">0</span></a>
+            <a href="#" class="menu-link" data-section="orders">My Orders</a>
+            <a href="#" class="menu-link" data-section="wishlist">Wishlist</a>
+        </div>
+
+        <div class="group">
+            <h3>Account</h3>
+            <a href="#" class="menu-link" data-section="profile">Profile</a>
+            <a href="#" class="menu-link" data-section="settings">Settings</a>
+        </div>
+
+        <div class="group">
+            <h3>System</h3>
+            <a href="#" class="menu-link" data-section="logout">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="home" class="content-section active-section">
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">WELCOME TO AGRISHOP</p>
+                    <h1>Smart Shopping for Agricultural Needs</h1>
+                    <p>Welcome to AgriShop, an e-commerce website for agricultural products, tools, supplies, and farming essentials.</p>
+                    <button class="primary-btn" onclick="showSection('products')">Shop Products</button>
+                </div>
+            </div>
+
+            <h2 class="section-title">Featured Products</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="icon">🌱</div>
+                    <h3>Organic Seeds</h3>
+                    <p>Quality vegetable seeds for home and farm gardening.</p>
+                    <strong>₱120.00</strong>
+                </div>
+                <div class="card">
+                    <div class="icon">🪴</div>
+                    <h3>Plant Pots</h3>
+                    <p>Durable pots suitable for indoor and outdoor plants.</p>
+                    <strong>₱180.00</strong>
+                </div>
+                <div class="card">
+                    <div class="icon">🧤</div>
+                    <h3>Garden Gloves</h3>
+                    <p>Comfortable protective gloves for everyday gardening.</p>
+                    <strong>₱95.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="content-section">
+            <h1>Products</h1>
+            <p class="page-description">Browse our sample agricultural products.</p>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon">🌾</div>
+                    <h3>Rice Seeds</h3>
+                    <p>High-quality seeds for rice farming.</p>
+                    <div class="product-bottom">
+                        <strong>₱250.00</strong>
+                        <button onclick="addToCart('Rice Seeds', 250)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🌱</div>
+                    <h3>Organic Fertilizer</h3>
+                    <p>Natural fertilizer for healthier plants.</p>
+                    <div class="product-bottom">
+                        <strong>₱350.00</strong>
+                        <button onclick="addToCart('Organic Fertilizer', 350)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🪴</div>
+                    <h3>Plant Pot</h3>
+                    <p>Strong and reusable pot for plants.</p>
+                    <div class="product-bottom">
+                        <strong>₱180.00</strong>
+                        <button onclick="addToCart('Plant Pot', 180)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">💧</div>
+                    <h3>Watering Can</h3>
+                    <p>Easy-to-use watering can for gardens.</p>
+                    <div class="product-bottom">
+                        <strong>₱220.00</strong>
+                        <button onclick="addToCart('Watering Can', 220)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="content-section">
+            <h1>Categories</h1>
+            <p class="page-description">Explore products by category.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="icon">🌱</div>
+                    <h3>Seeds</h3>
+                    <p>Vegetable, rice, and other agricultural seeds for planting.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🧪</div>
+                    <h3>Fertilizers</h3>
+                    <p>Organic and other fertilizers to support healthy plant growth.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🛠️</div>
+                    <h3>Tools & Equipment</h3>
+                    <p>Useful tools and equipment for gardening and farming.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="content-section">
+            <h1>Cart</h1>
+            <p class="page-description">Review your selected products before checkout.</p>
+
+            <div id="cart-items" class="cart-box">
+                <p class="empty-message">Your cart is currently empty.</p>
+            </div>
+
+            <div class="cart-summary">
+                <strong>Total: ₱<span id="cart-total">0.00</span></strong>
+                <button class="primary-btn" onclick="checkout()">Checkout</button>
+            </div>
+        </section>
+
+        <section id="orders" class="content-section">
+            <h1>My Orders</h1>
+            <p class="page-description">Here are your sample orders.</p>
+
+            <div class="order-list">
+                <div class="order-card">
+                    <div><strong>Order #ORD-1001</strong><span>Delivered</span></div>
+                    <p>Rice Seeds and Garden Gloves</p>
+                    <strong>₱345.00</strong>
+                </div>
+                <div class="order-card">
+                    <div><strong>Order #ORD-1002</strong><span>Processing</span></div>
+                    <p>Organic Fertilizer</p>
+                    <strong>₱350.00</strong>
+                </div>
+                <div class="order-card">
+                    <div><strong>Order #ORD-1003</strong><span>Shipped</span></div>
+                    <p>Plant Pot and Watering Can</p>
+                    <strong>₱400.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="wishlist" class="content-section">
+            <h1>Wishlist</h1>
+            <p class="page-description">Products you saved for later.</p>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon">🌾</div>
+                    <h3>Rice Seeds</h3>
+                    <p>Quality seeds saved for your next planting season.</p>
+                    <button onclick="addToCart('Rice Seeds', 250)">Move to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🧤</div>
+                    <h3>Garden Gloves</h3>
+                    <p>Protective gloves for gardening activities.</p>
+                    <button onclick="addToCart('Garden Gloves', 95)">Move to Cart</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">💧</div>
+                    <h3>Watering Can</h3>
+                    <p>Convenient tool for watering plants.</p>
+                    <button onclick="addToCart('Watering Can', 220)">Move to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="content-section">
+            <h1>Profile</h1>
+            <p class="page-description">Sample user information.</p>
+
+            <div class="profile-card">
+                <div class="profile-avatar">DC</div>
+                <div class="profile-info">
+                    <div><span>Name</span><strong>Darren Cajulao</strong></div>
+                    <div><span>Email</span><strong>darren@example.com</strong></div>
+                    <div><span>Course</span><strong>Bachelor of Science in Information Technology</strong></div>
+                    <div><span>Year Level</span><strong>2nd Year</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="content-section">
+            <h1>Settings</h1>
+            <p class="page-description">Manage your account preferences.</p>
+
+            <div class="settings-list">
+                <div class="setting-item">
+                    <div><strong>Account Settings</strong><p>Manage your basic account information.</p></div>
+                    <button onclick="settingMessage('Account settings')">Manage</button>
+                </div>
+                <div class="setting-item">
+                    <div><strong>Privacy Settings</strong><p>Control your privacy preferences.</p></div>
+                    <button onclick="settingMessage('Privacy settings')">Manage</button>
+                </div>
+                <div class="setting-item">
+                    <div><strong>Notification Settings</strong><p>Manage website notifications.</p></div>
+                    <button onclick="settingMessage('Notification settings')">Manage</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="logout" class="content-section">
+            <div class="logout-box">
+                <div class="logout-icon">👋</div>
+                <h1>Logout</h1>
+                <p>This section represents the logout area of the website.</p>
+                <p>Click the button below to log out from your account.</p>
+                <button class="danger-btn" onclick="logout()">Logout</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
